@@ -27,9 +27,12 @@ o.bind("SUPER + ALT + LEFT", "Resize window left", hl.dsp.window.resize({ x = -4
 o.bind("SUPER + ALT + UP", "Resize window up", hl.dsp.window.resize({ x = 0, y = -40, relative = true }), { repeating = true })
 o.bind("SUPER + ALT + DOWN", "Resize window down", hl.dsp.window.resize({ x = 0, y = 40, relative = true }), { repeating = true })
 
--- Dictation keys from before Alt + Space and Right Alt became the defaults.
--- Remove these lines to give the keys back to applications.
+-- Keep the custom dictation shortcuts, but leave Alt+Space and Right Alt
+-- (AltGr) available to applications.
 if o.dictation_installed and o.dictation_installed() then
-  o.bind("SUPER + CTRL + X", "Toggle dictation", "omarchy-dictation toggle")
+  hl.unbind("ALT + SPACE")
+  hl.unbind("ALT + Alt_R")
+  hl.unbind("ISO_Level3_Shift")
+  o.rebind("SUPER + CTRL + X", "Toggle dictation", "omarchy-dictation toggle")
   o.bind_hold("F9", "Start dictation (push-to-talk)", "omarchy-dictation start", "Stop dictation (push-to-talk)", "omarchy-dictation stop")
 end

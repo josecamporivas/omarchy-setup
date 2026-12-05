@@ -22,12 +22,6 @@
       ],
       "right": [
         {
-          "id": "omarchy.tray"
-        },
-        {
-          "id": "omarchy.keyboard-layout"
-        },
-        {
           "id": "io.github.josecamporivas.ticktick",
           "barLabel": "Icon"
         },
@@ -72,10 +66,17 @@
     "position": "top",
     "transparent": false
   },
+  "dock": {
+    "visibility": "hidden"
+  },
   "idle": {
-    "lock": 302,
+    "lock": 600,
     "screensaver": 300
   },
-  "plugins": [],
+  "plugins": [
+    {
+      "id": "io.voxtype.settings"
+    }
+  ],
   "version": 1
 }

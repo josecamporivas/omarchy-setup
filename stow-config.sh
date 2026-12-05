@@ -27,7 +27,9 @@ fi
 echo "🚀 Beginning stow operation..."
 echo "Packages to stow: ${PACKAGES[*]}"
 
-if ! stow --adopt -R -t ~ "${PACKAGES[@]}"; then
+# Avoid --adopt: a conflicting file in HOME could overwrite its package source.
+# Let Stow report conflicts instead of moving user files into the repo.
+if ! stow -R -t ~ "${PACKAGES[@]}"; then
     echo "🔴 Error: stow failed. Review the conflict messages above."
     exit 1
 fi
