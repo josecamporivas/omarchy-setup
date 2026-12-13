@@ -40,5 +40,5 @@ For Spanish DNIe support (OpenSC, PC/SC, Chrome/Chromium and AutoFirma):
 Here are the additional packages available:
 - LaTeX (`install-latex.sh`)
 - Maven (`install-maven.sh`)
-- Bun (`install-bun.sh`)
+- Bun via mise (`install-bun.sh`, which also configures `~/.bashrc`)
 - Spanish DNIe (`install-spanish-dnie.sh`)
